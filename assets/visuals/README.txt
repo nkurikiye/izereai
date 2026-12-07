@@ -1,0 +1,2 @@
+Concept imagery generated for Izere AI on 7 December 2026. Images are illustrative, not documentary photographs of customers, pilots or project outcomes. Luxembourg imagery is inspired by the red bridge/Kirchberg setting. Abstract application diagrams are original editable SVGs.
+All six industry cards and detail pages now use original generated photographic concept imagery. Expansion-sector SVGs are retained as unreferenced editable design assets.

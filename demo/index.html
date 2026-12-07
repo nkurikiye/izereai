@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Izere turns fragmented project evidence into explainable early warnings for institutional delivery teams.">
+  <meta name="theme-color" content="#102a2a">
+  <title>Izere | Delivery Intelligence</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23102a2a'/%3E%3Cpath d='M17 17h30v8H34v14h13v8H17v-8h9V25h-9z' fill='%23c9ff70'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div style="position:sticky;top:0;z-index:9999;background:#152b2b;color:#fff;padding:12px 24px;font:13px/1.5 system-ui;text-align:center"><a href="../index.html" style="color:#c9ff70;margin-right:20px">← Izere</a><strong>Research prototype.</strong> Rules-based demonstration, not a trained or validated production forecast. Public evidence and illustrative indicators.</div>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Primary navigation">
+      <a class="brand" href="#overview" aria-label="Izere home"><span class="brand-mark">I</span><span>IZERE</span></a>
+      <nav>
+        <button class="nav-item active" data-view="overview"><span>⌂</span> Overview</button>
+        <button class="nav-item" data-view="forecast"><span>◇</span> Forecast lab <b class="new">NEW</b></button>
+        <button class="nav-item" data-view="projects"><span>▦</span> Projects <b>8</b></button>
+        <button class="nav-item" data-view="signals"><span>⌁</span> Risk signals <b class="hot">3</b></button>
+        <button class="nav-item" data-view="evidence"><span>◎</span> Evidence</button>
+        <button class="nav-item" data-view="reports"><span>▤</span> Reports</button>
+      </nav>
+      <div class="sidebar-foot">
+        <div class="trust"><span class="pulse"></span><div><strong>Evidence synced</strong><small>12 min ago</small></div></div>
+        <button class="profile"><span>AN</span><div><strong>Alain N.</strong><small>Programme director</small></div><i>···</i></button>
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <button class="menu" aria-label="Toggle navigation">☰</button>
+        <div><p class="eyebrow">TEN-T MEGAPROJECT MONITOR · EUROPEAN UNION</p><h1 id="page-title">Delivery overview</h1></div>
+        <div class="top-actions"><button class="icon-btn" aria-label="Notifications">♧<span></span></button><button class="primary" id="upload-btn">＋ Add evidence</button></div>
+      </header>
+
+      <section class="view active" id="overview">
+        <div class="hero-row">
+          <div><h2>Europe's delivery gap, made visible.</h2><p>Eight cross-border transport megaprojects, using published EU audit evidence.</p></div>
+          <div class="period"><button class="active">30 days</button><button>Quarter</button><button>Year</button></div>
+        </div>
+
+        <div class="kpi-grid">
+          <article class="kpi"><div class="kpi-head"><span>Izere readiness index</span><i>Demo model</i></div><strong>52<span>/100</span></strong><div class="mini-bars" id="readiness-bars"></div><small>Mean of eight derived project indicators</small></article>
+          <article class="kpi"><div class="kpi-head"><span>Average quantified delay</span><i>ECA finding</i></div><strong>17<span> years</span></strong><div class="progress"><i style="width:85%"></i></div><small>Five projects with whole-project estimates</small></article>
+          <article class="kpi"><div class="kpi-head"><span>Revised estimated cost</span><i>2019 EUR</i></div><strong>€66.5<span>B</span></strong><div class="split"><i style="width:64%"></i><i style="width:23%"></i><i></i></div><small>Eight audited transport megaprojects</small></article>
+          <article class="kpi warning"><div class="kpi-head"><span>Cost escalation</span><i class="negative">vs. original</i></div><strong>+82<span>%</span></strong><div class="severity"><span>3 above 100%</span><span>2 below baseline</span></div><small>Reindexed at 2019 values</small></article>
+        </div>
+
+        <div class="content-grid">
+          <article class="panel portfolio-panel">
+            <div class="panel-head"><div><p class="eyebrow">PORTFOLIO HEALTH</p><h3>Execution readiness by project</h3></div><button class="text-btn" data-go="projects">View all →</button></div>
+            <div class="project-list" id="project-list"></div>
+          </article>
+          <article class="panel signals-panel">
+            <div class="panel-head"><div><p class="eyebrow">EARLY WARNINGS</p><h3>Signals requiring review</h3></div><button class="filter-btn" id="filter-btn">All severity⌄</button></div>
+            <div id="signal-list"></div>
+          </article>
+        </div>
+
+        <div class="content-grid lower">
+          <article class="panel chart-panel"><div class="panel-head"><div><p class="eyebrow">COST PRESSURE</p><h3>Change from original estimate</h3></div><span class="legend"><i></i> Published change</span></div><div class="chart-wrap"><svg id="trend-chart" viewBox="0 0 700 240" role="img" aria-label="Published cost escalation across eight EU transport megaprojects"></svg></div></article>
+          <article class="panel explain-panel"><div class="panel-head"><div><p class="eyebrow">WHY THIS MATTERS</p><h3>Explainable, not opaque</h3></div><span class="ai-tag">✦ IZERE AI</span></div><p class="explain-copy">Every signal links back to the evidence, pattern and threshold that produced it.</p><div class="explain-flow"><div><span>01</span><strong>Evidence</strong><small>Milestones, reports, change events</small></div><b>→</b><div><span>02</span><strong>Pattern</strong><small>Delay and dependency analysis</small></div><b>→</b><div><span>03</span><strong>Decision</strong><small>Human review and action</small></div></div><button class="secondary" id="explain-btn">See an explanation</button></article>
+        </div>
+      </section>
+
+      <section class="view" id="forecast">
+        <div class="section-intro forecast-intro"><div><p class="eyebrow">PROCUREMENT-TO-DELIVERY FORECAST</p><h2>Forecast once. Reforecast as evidence changes.</h2><p>Freeze the at-award baseline, then add dated context, execution metrics and external shocks.</p></div><span class="model-badge">Reference-class simulation · v0.2</span></div>
+
+        <div class="forecast-grid">
+          <form class="panel intake-panel" id="forecast-form">
+            <div class="panel-head"><div><p class="eyebrow">01 · EVIDENCE INPUT</p><h3>Stage-aware project record</h3></div><button class="text-btn" type="button" id="load-example">Load Rail Baltica example</button></div>
+            <details class="feature-group" open><summary><span><b>1</b><strong>At-award project profile</strong><small>Lagged features · freeze before execution</small></span><em id="baseline-status">Draft v1</em></summary><div class="form-grid baseline-fields">
+              <label class="wide">Project name<input id="forecast-name" value="Luxembourg rail interchange" required></label>
+              <label>Asset type<select id="forecast-sector"><optgroup label="Transport"><option value="rail">Rail</option><option value="road">Road</option><option value="tunnel">Tunnel</option><option value="bridge">Bridge / fixed link</option><option value="waterway">Inland waterway</option><option value="port">Port</option><option value="airport">Airport</option></optgroup><optgroup label="Other infrastructure"><option value="energy">Energy</option><option value="water">Water and sanitation</option><option value="digital">Digital infrastructure</option><option value="social">Social infrastructure</option></optgroup></select></label>
+              <label>Site / weather point<select id="forecast-location"><option value="49.6116,6.1319" data-country="Luxembourg">Luxembourg</option><option value="56.9496,24.1052" data-country="Latvia">Riga · Rail Baltica</option><option value="47.0000,11.5000" data-country="Austria">Brenner</option><option value="45.1000,6.7000" data-country="France">Lyon–Turin</option><option value="54.5000,11.2000" data-country="Denmark">Fehmarn</option><option value="49.9000,2.8000" data-country="France">Canal Seine–Nord</option><option value="43.0000,-2.5000" data-country="Spain">Basque Y</option><option value="45.7000,24.6000" data-country="Romania">Romania A1</option><option value="52.4000,16.9000" data-country="Poland">Poland E59</option></select></label>
+              <label>Tender / internal reference<input id="forecast-reference" placeholder="e.g. TED 123456-2026"></label><label>Planned start date<input id="forecast-start" type="date" value="2027-03-01"></label>
+              <label>Estimated value (€m)<input id="forecast-value" type="number" min="1" value="780"></label><label>Planned duration (months)<input id="forecast-duration" type="number" min="6" value="48"></label>
+              <label>Contract type<select id="forecast-contract"><option value="dbb">Design–bid–build</option><option value="db">Design–build</option><option value="epc">EPC / turnkey</option><option value="ppp">PPP / concession</option><option value="framework">Framework</option></select></label><label>Site conditions<select id="forecast-site"><option value="normal">Known / normal</option><option value="complex">Complex geology or topography</option><option value="brownfield">Brownfield / live operations</option><option value="uncertain">Poorly investigated</option></select></label>
+              <label>Settlement<select id="forecast-setting"><option value="urban">Urban</option><option value="rural">Rural</option><option value="mixed">Mixed corridor</option></select></label><label>Stakeholders involved<input id="forecast-stakeholders" type="number" min="1" max="100" value="12"></label>
+              <label>Jurisdictions involved<input id="forecast-jurisdictions" type="number" min="1" max="20" value="1"></label><label>Critical dependencies<input id="forecast-dependencies" type="number" min="0" max="20" value="2"></label>
+              <label>Expected bidders<input id="forecast-bidders" type="number" min="1" max="20" value="3"></label><label>Lowest bid vs estimate (%)<input id="forecast-bid-delta" type="number" min="-60" max="80" value="-8"></label>
+              <label>Design maturity (%)<span class="range-row"><input id="forecast-design" type="range" min="0" max="100" value="62"><output id="forecast-design-value">62%</output></span></label><label>Permit readiness (%)<span class="range-row"><input id="forecast-permits" type="range" min="0" max="100" value="70"><output id="forecast-permits-value">70%</output></span></label>
+              <div class="check-stack"><label><input id="forecast-cross-border" type="checkbox"> Cross-border governance</label><label><input id="forecast-funding" type="checkbox" checked> Funding secured</label></div><div class="baseline-actions"><button class="secondary" id="freeze-baseline" type="button">Freeze at-award profile</button><button class="text-btn" id="revise-baseline" type="button" hidden>Create revised version</button></div>
+            </div></details>
+            <details class="feature-group"><summary><span><b>2</b><strong>Context and institutions</strong><small>Time-stamped country and regulatory conditions</small></span><em>7 variables</em></summary><div class="form-grid">
+              <label>Institutional quality (0–100)<input id="context-quality" type="number" min="0" max="100" value="82"></label><label>Debt-to-GDP (%)<input id="context-debt" type="number" min="0" max="250" value="27"></label>
+              <label>Fiscal balance (% GDP)<input id="context-balance" type="number" min="-30" max="30" step="0.1" value="-1.5"></label><label>Next election (months)<input id="context-election" type="number" min="0" max="120" value="30"></label>
+              <label>EIA / environmental status<select id="context-eia"><option value="approved">Approved</option><option value="pending">Pending</option><option value="challenged">Approved but challenged</option><option value="not-started">Not started</option></select></label><label>Legal challenges<input id="context-legal" type="number" min="0" max="20" value="0"></label>
+              <label>Reference-class median delay (%)<input id="context-reference-delay" type="number" min="-20" max="300" value="25"></label><label>Comparable completed projects<input id="context-reference-count" type="number" min="0" max="10000" value="5"></label>
+            </div></details>
+            <details class="feature-group"><summary><span><b>3</b><strong>Execution update</strong><small>Use only evidence available at the reporting cut-off</small></span><em id="execution-stage">Pre-start</em></summary><div class="form-grid">
+              <label>Reporting cut-off<input id="execution-date" type="date" value="2027-03-01"></label><label>Physical completion (%)<input id="execution-progress" type="number" min="0" max="100" value="0"></label>
+              <label>Schedule Performance Index<input id="execution-spi" type="number" min="0.1" max="2" step="0.01" value="1"></label><label>Cost Performance Index<input id="execution-cpi" type="number" min="0.1" max="2" step="0.01" value="1"></label>
+              <label>Monthly cost growth (%)<input id="execution-cost-growth" type="number" min="-20" max="50" step="0.1" value="0"></label><label>Resource utilisation (%)<input id="execution-resources" type="number" min="0" max="150" value="90"></label>
+              <label>Change orders (count)<input id="execution-changes" type="number" min="0" max="500" value="0"></label><label>Change orders (% of budget)<input id="execution-change-value" type="number" min="0" max="100" step="0.1" value="0"></label>
+              <label>Payment delay (days)<input id="execution-payment-delay" type="number" min="0" max="365" value="0"></label><label>Average RFI turnaround (days)<input id="execution-rfi" type="number" min="0" max="180" value="7"></label>
+              <label>Contractor financial health<select id="execution-health"><option value="strong">Strong</option><option value="stable" selected>Stable</option><option value="watch">Watch</option><option value="distressed">Distressed</option></select></label>
+            </div></details>
+            <details class="feature-group"><summary><span><b>4</b><strong>External shocks</strong><small>Classified operational events</small></span><em>Live + manual</em></summary><div class="form-grid">
+              <label>Weather event<select id="external-weather"><option value="auto">Use live forecast</option><option value="normal">No material event</option><option value="flood">Flood / extreme rain</option><option value="heat">Heat wave</option><option value="blizzard">Blizzard / freeze</option><option value="wind">High wind</option></select></label><label>Material price change (%)<input id="external-materials" type="number" min="-50" max="200" value="3"></label>
+              <label>Regional labour market<select id="external-labour"><option value="normal">Normal</option><option value="tight">Tight</option><option value="severe">Severe shortage</option></select></label><label>Supply-chain disruption<select id="external-supply"><option value="none">None</option><option value="watch">Watch</option><option value="material">Material disruption</option><option value="critical">Critical shortage</option></select></label>
+            </div></details>
+            <button class="primary forecast-submit" type="submit">Calculate delivery forecast →</button>
+            <p class="form-note">No personal or supplier-confidential data is required for this demonstrator.</p>
+          </form>
+
+          <div class="forecast-results" aria-live="polite">
+            <article class="probability-card">
+              <div class="probability-head"><div><p class="eyebrow" id="forecast-stage-label">AT-AWARD FORECAST</p><h3 id="forecast-result-name">Luxembourg rail interchange</h3></div><span id="forecast-band" class="risk-band elevated">Elevated risk</span></div>
+              <div class="probability-main"><div class="probability-ring" id="probability-ring"><strong id="on-time-probability">51%</strong><small>on-time<br>probability</small></div><div class="result-metrics"><div><small>Expected delay</small><strong id="delay-range">5–11 months</strong></div><div><small>Cost overrun risk</small><strong id="cost-risk">58%</strong></div><div><small>Forecast confidence</small><strong id="forecast-confidence">82%</strong></div></div></div>
+              <p class="decision-line" id="decision-line">Review permits and design maturity before publishing the tender timetable.</p>
+            </article>
+
+            <article class="panel distribution-panel"><div class="panel-head"><div><p class="eyebrow">COMPLETION-DATE DISTRIBUTION</p><h3>Reference-class simulation</h3></div><span class="simulation-count">2,000 runs</span></div><div class="date-distribution"><div><small>CONTRACT DATE</small><strong id="contract-date">March 2031</strong></div><div class="p50"><small>P50</small><strong id="p50-date">August 2031</strong></div><div class="p80"><small>P80</small><strong id="p80-date">March 2032</strong></div><div class="p90"><small>P90</small><strong id="p90-date">July 2032</strong></div></div><div class="distribution-line"><i id="dist-p50"></i><i id="dist-p80"></i><i id="dist-p90"></i></div><p id="distribution-copy">Half of simulated outcomes complete by P50; P80 is the prudent planning date.</p></article>
+
+            <article class="panel driver-panel"><div class="panel-head"><div><p class="eyebrow">02 · EXPLANATION</p><h3>What moved the forecast</h3></div><span class="rule-total" id="rule-total">−31 pts</span></div><div id="forecast-drivers"></div></article>
+
+            <article class="panel weather-panel"><div class="panel-head"><div><p class="eyebrow">LIVE WEATHER EXPOSURE</p><h3 id="weather-place">Luxembourg · next 7 days</h3></div><span class="weather-status" id="weather-status">Loading…</span></div><div class="weather-metrics" id="weather-metrics"><span>Connecting to forecast…</span></div><p id="weather-impact">Weather is used as a short-horizon site exposure, not as a long-term schedule prediction.</p><small>Source: Open-Meteo · refreshed when the location changes</small></article>
+          </div>
+        </div>
+
+        <div class="forecast-lower">
+          <article class="panel scenario-panel"><div class="panel-head"><div><p class="eyebrow">03 · SCENARIO TEST</p><h3>What would improve the outcome?</h3></div><span id="scenario-delta" class="scenario-delta">+15 pts</span></div><div class="scenario-controls"><label>Raise design maturity<span class="range-row"><input id="scenario-design" type="range" min="0" max="100" value="80"><output id="scenario-design-value">80%</output></span></label><label>Raise permit readiness<span class="range-row"><input id="scenario-permits" type="range" min="0" max="100" value="90"><output id="scenario-permits-value">90%</output></span></label><label>Test delivery duration<span class="range-row"><input id="scenario-duration" type="range" min="12" max="144" value="54"><output id="scenario-duration-value">54 mo</output></span></label></div><div class="scenario-compare"><div><span>Current baseline</span><div><i id="baseline-bar"></i></div><strong id="baseline-score">51%</strong></div><div><span>Adjusted scenario</span><div><i id="scenario-bar"></i></div><strong id="scenario-score">66%</strong></div></div><p class="scenario-copy" id="scenario-copy">The adjusted assumptions reduce schedule pressure, but still require human validation.</p></article>
+          <article class="panel gaps-panel"><div class="panel-head"><div><p class="eyebrow">04 · EVIDENCE GAPS</p><h3>What to verify next</h3></div><span id="gap-count">3 open</span></div><div id="evidence-gaps"></div><button class="secondary" id="add-gap-evidence">＋ Add supporting evidence</button></article>
+        </div>
+      </section>
+
+      <section class="view" id="projects">
+        <div class="section-intro"><div><p class="eyebrow">EU TRANSPORT PORTFOLIO</p><h2>Eight megaprojects. One delivery picture.</h2><p>Published facts from ECA Special Report 02/2026; Izere indicators are clearly marked as derived.</p></div><button class="primary" id="compare-btn">Compare selected</button></div>
+        <div class="table-card"><div class="table-tools"><label class="search">⌕ <input id="project-search" placeholder="Search projects or countries"></label><select id="sector-filter" class="sector-filter" aria-label="Filter projects by sector"><option value="all">All sectors</option><option value="Rail">Rail</option><option value="Multimodal">Multimodal</option><option value="Road">Road</option><option value="Waterway">Waterway</option></select><div class="chips"><button class="active" data-status="all">All</button><button data-status="Lower pressure">Lower pressure</button><button data-status="Elevated">Elevated</button><button data-status="Critical">Critical</button></div></div><div class="projects-table" id="projects-table"></div></div>
+        <div class="benchmark-section">
+          <div class="benchmark-head"><div><p class="eyebrow">PUBLISHED DELAY BENCHMARKS</p><h3>Average delay by country and sector</h3><p>Derived from five audited projects with a comparable whole-project delay. Sample sizes are displayed.</p></div><span class="coverage-badge">5 of 8 comparable</span></div>
+          <div class="benchmark-grid"><article class="panel benchmark-card"><div class="panel-head"><div><p class="eyebrow">COUNTRY VIEW</p><h3>Average delay in years</h3></div></div><div id="country-delay-bars"></div></article><article class="panel benchmark-card"><div class="panel-head"><div><p class="eyebrow">SECTOR VIEW</p><h3>Average delay in years</h3></div></div><div id="sector-delay-bars"></div></article></div>
+          <p class="benchmark-note"><strong>Method:</strong> a cross-border project's published delay is attributed to each participating country. Rail Baltica and the sectional A1 and E59 projects are excluded because no comparable whole-project delay is published. No causality is implied.</p>
+        </div>
+      </section>
+
+      <section class="view" id="signals">
+        <div class="section-intro"><div><p class="eyebrow">EVIDENCE-BASED SIGNALS</p><h2>Turn audit findings into review priorities.</h2><p>Signals are Izere demonstrations derived from ECA evidence—not official EU risk ratings.</p></div><div class="compliance-pill">✓ Human review required</div></div>
+        <div class="signal-board" id="signal-board"></div>
+      </section>
+
+      <section class="view" id="evidence">
+        <div class="section-intro"><div><p class="eyebrow">TRACEABLE PUBLIC INPUTS</p><h2>EU infrastructure evidence room.</h2><p>Open every public source used in the demonstration, then add client evidence when a pilot begins.</p></div><button class="primary" id="evidence-upload">＋ Add client evidence</button></div>
+        <div class="source-pipeline"><article><span class="source-state live">LIVE</span><strong>Weather exposure</strong><p>Open-Meteo feeds the current seven-day site classification.</p></article><article><span class="source-state ready">API READY</span><strong>European context</strong><p>Eurostat and ECMWF can supply fiscal, price, labour and weather indicators.</p></article><article><span class="source-state owner">OWNER DATA</span><strong>Execution evidence</strong><p>PM reports provide SPI, CPI, milestones, change orders, payments and RFIs.</p></article><article><span class="source-state licensed">LICENSED</span><strong>Industry benchmarks</strong><p>CII benchmarks require an appropriate access and licensing agreement.</p></article></div>
+        <div class="evidence-grid" id="evidence-grid"></div>
+      </section>
+
+      <section class="view" id="reports">
+        <div class="section-intro"><div><p class="eyebrow">DELIVERY INTELLIGENCE REPORT</p><h2>Judgment first. Evidence always visible.</h2><p>Turn the active procurement forecast into a concise decision brief for project sponsors, investors and oversight teams.</p></div><button class="secondary" id="print-report">Print / Save PDF</button></div>
+        <div class="report-builder"><div><span class="report-icon">▤</span><h3>Executive delivery assessment</h3><p>The report uses a BLUF structure, confidence-rated judgments, analytical drivers, implications and a traceable source trail.</p><label>Report basis<select id="report-period"><option>Current procurement forecast</option><option>EU megaproject portfolio context</option></select></label><button class="primary" id="report-btn">Generate report</button><div class="report-includes"><small>INCLUDED</small><span>1 · BLUF</span><span>2 · Key judgments</span><span>3 · Supporting analysis</span><span>4 · Implications</span><span>5 · Sources & methods</span><span>6 · Confidence assessment</span></div></div><article id="report-preview" class="intelligence-report" aria-live="polite"></article></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="drawer" id="drawer" aria-hidden="true"><button class="close" id="close-drawer" aria-label="Close">×</button><div id="drawer-content"></div></aside>
+  <dialog id="upload-dialog"><form method="dialog"><button class="close" aria-label="Close">×</button><p class="eyebrow">DATA INGESTION</p><h2>Add programme evidence</h2><p>Upload a milestone report, change log or partner update. This demo simulates ingestion and preserves the source trail.</p><label class="drop-zone"><input type="file" id="file-input" accept=".pdf,.xlsx,.csv,.docx"><span>⇧</span><strong>Choose a document</strong><small>PDF, DOCX, XLSX or CSV · up to 25 MB</small></label><div class="file-result" id="file-result"></div><button class="primary full" id="ingest-btn" type="button" disabled>Ingest evidence</button></form></dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="forecast-model.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

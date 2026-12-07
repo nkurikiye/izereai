@@ -1,1 +1,4 @@
 .netlify/
+.DS_Store
+.env
+.env.*

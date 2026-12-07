@@ -1,0 +1,33 @@
+const menu=document.querySelector('.menu-toggle');
+const nav=document.querySelector('#navigation');
+if(menu&&nav){
+  const closeMenu=()=>{menu.setAttribute('aria-expanded','false');nav.classList.remove('open')};
+  menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));nav.classList.toggle('open',open)});
+  nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){closeMenu();menu.focus()}});
+}
+const scenarios={
+ infrastructure:{title:'Infrastructure execution risk',label:'Permit dependency',signal:'A permit decision is scheduled after the planned mobilisation date.',question:'Can enabling works proceed independently?',evidence:'Fictional permit register: approval remains pending. Fictional baseline schedule: mobilisation starts before the expected approval date. The relationship, rather than either record alone, prompts review.',dimensions:['Procurement','Technical readiness','Financial execution','Coordination','Operational resilience'],values:[82,72,45,65,76],target:1},
+ banking:{title:'Banking non-financial risk',label:'Recurring supplier incident',signal:'Two incidents reference the same service provider while a related audit action remains open.',question:'Does the remediation action address the recurring issue?',evidence:'Fictional incident log: two interruptions affect the same service. Fictional supplier register: both link to provider SP-04. Fictional audit tracker: the related action remains open. This prompts risk-owner review; it is not a compliance determination.',dimensions:['Operational incidents','Third-party dependencies','Control evidence','Remediation','ICT resilience'],values:[80,85,62,75,68],target:3},
+ energy:{title:'Energy and utilities risk',label:'Maintenance dependency',signal:'An asset-condition exception and a postponed maintenance task affect the same network component.',question:'Does the maintenance plan address the condition exception?',evidence:'Fictional asset log: a condition reading requires review. Fictional work-order register: maintenance was postponed. Both use asset ID A-12. Neither record establishes a failure forecast.',dimensions:['Asset condition','Maintenance','Supplier exposure','Programme delivery','Operational resilience'],values:[78,80,54,60,68],target:1},
+ defence:{title:'Defence and aerospace programme risk',label:'Supplier milestone dependency',signal:'A delivery milestone relies on a component whose supplier acceptance test has moved.',question:'Which downstream milestones depend on the acceptance test?',evidence:'Fictional supplier plan: acceptance test rescheduled. Fictional programme schedule: integration retains its original start. This is a generic, unclassified illustration and contains no operational defence data.',dimensions:['Procurement','Supplier dependency','Technical readiness','Integration','Programme execution'],values:[65,85,60,75,70],target:1},
+ manufacturing:{title:'Manufacturing and supply-chain risk',label:'Quality and inventory dependency',signal:'An incoming quality exception affects a component with limited stock before a planned production run.',question:'Is there an approved alternative before the production run?',evidence:'Fictional quality log: an incoming batch is on hold. Fictional stock record: coverage is limited. Fictional production plan: the component is required for the next run. The records share component ID C-08.',dimensions:['Supplier continuity','Quality','Inventory','Production dependencies','Operational resilience'],values:[72,84,80,74,60],target:2},
+ development:{title:'Development portfolio execution risk',label:'Disbursement and procurement dependency',signal:'A procurement milestone depends on a disbursement condition whose supporting evidence is incomplete.',question:'Who owns the missing evidence and the release decision?',evidence:'Fictional funding record: release is conditional on a supporting document. Fictional evidence tracker: the document is incomplete. Fictional procurement schedule: the dependent commitment date is approaching.',dimensions:['Procurement','Disbursement','Implementation','Coordination','Evidence completeness'],values:[68,82,60,70,75],target:1}
+};
+let selected='infrastructure';let resolved=false;
+const score=values=>Math.round(values.reduce((sum,n)=>sum+n,0)/values.length);
+function renderScenario(){
+ const x=scenarios[selected];const values=x.values.map((n,i)=>resolved&&i===x.target?Math.max(0,n-20):n);
+ const total=score(values);
+ for(const [id,value] of Object.entries({'project-name':x.title,'risk-label':x.label,'signal-text':x.signal,'source-text':x.evidence,'question-text':x.question,'risk-score':String(total)})){const el=document.getElementById(id);if(el)el.textContent=value}
+ const dimensions=document.getElementById('risk-dimensions');if(dimensions){dimensions.replaceChildren();x.dimensions.forEach((name,i)=>{const row=document.createElement('div');row.className='dimension';const label=document.createElement('span');label.textContent=name;const bar=document.createElement('div');bar.className='dimension-track';const fill=document.createElement('i');fill.style.width=values[i]+'%';bar.append(fill);const value=document.createElement('strong');value.textContent=String(values[i]);row.append(label,bar,value);dimensions.append(row)})}
+ const marker=document.getElementById('risk-marker');if(marker)marker.style.left=total+'%';
+ const action=document.getElementById('resolve-signal');if(action){action.disabled=resolved;action.textContent=resolved?'Resolved-signal scenario applied':'Explore a resolved-signal scenario →'}
+ const status=document.getElementById('scenario-status');if(status)status.textContent=resolved?'Synthetic change applied: '+x.dimensions[x.target]+' reduced by 20 points. This is an illustrative sensitivity exercise.':'Baseline scenario. No real project or organisation is represented.';
+ document.querySelectorAll('[data-example]').forEach(b=>{const active=b.dataset.example===selected;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});
+}
+if(document.getElementById('risk-dimensions')){
+ document.querySelectorAll('[data-example]').forEach(button=>button.addEventListener('click',()=>{selected=button.dataset.example;resolved=false;document.querySelector('.evidence-detail').open=false;renderScenario()}));
+ document.getElementById('resolve-signal').addEventListener('click',()=>{resolved=true;renderScenario()});
+ document.getElementById('reset-scenario').addEventListener('click',()=>{resolved=false;renderScenario()});renderScenario();
+}
