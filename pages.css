@@ -24,3 +24,27 @@
 @media(max-width:760px){.header{height:74px}.header nav{font-size:14px}.section{padding-top:60px;padding-bottom:60px}.visual-hero{min-height:clamp(580px,82svh,740px);padding:50px 6% 105px}.visual-hero h1{font-size:clamp(45px,10.5vw,67px)}.visual-hero .eyebrow{font-size:13px;margin-bottom:22px}.visual-hero-copy>p:not(.eyebrow){font-size:16px;line-height:1.65;margin-top:20px}.visual-hero .actions{margin-top:23px;flex-direction:row;flex-wrap:wrap;max-width:none;gap:12px}.visual-hero .actions .button{font-size:12px;padding:13px 15px;gap:10px}.visual-hero-bottom{font-size:11px;gap:5px}.visual-hero-shade{background:linear-gradient(90deg,#0c1b2cdd,#132e3a70),linear-gradient(0deg,#0b2038d9,transparent)}.home-thesis .split{grid-template-columns:1fr;gap:24px}.home-thesis .split>div>p:first-child{font-size:18px}.section-heading{gap:20px;margin-bottom:25px}.section-summary{font-size:15px}.decision-steps{grid-template-columns:1fr}.decision-steps li,.decision-steps li+li,.decision-steps li:nth-child(n+3){border-left:0;border-top:1px solid #a9bfba;padding:20px 0}.decision-steps li:first-child{border-top:0}.decision-steps li:not(:last-child):after{display:none}.decision-steps h3{font-size:24px;margin:9px 0 8px}.decision-feedback{gap:5px}.focus-diagram{padding:20px 0 0}.focus-question{font-size:23px}.home-markets .section-heading{align-items:start}.home-markets .visual-industries,.industry-directory .visual-industries{grid-template-columns:1fr;gap:0}.home-markets .visual-industry,.industry-directory .visual-industry{grid-template-columns:90px minmax(0,1fr);gap:16px;padding:18px 0}.visual-industries .visual-industry:first-child{grid-template-columns:1fr;gap:18px;padding:0 0 26px}.visual-industries .visual-industry:first-child .industry-image{height:230px}.visual-industries .visual-industry:not(:first-child) .industry-image{height:88px}.visual-industries .industry-copy h3{font-size:21px}.visual-industries .visual-industry:first-child h3{font-size:34px;margin-bottom:5px}.visual-industries .industry-copy p{font-size:13px;margin-top:6px}.visual-industries .visual-industry:first-child .industry-copy p{font-size:15px}.evidence-preview{padding:24px 0}.evidence-preview dl>div{grid-template-columns:1fr;gap:4px}.architecture-grid{grid-template-columns:1fr}.choice-row{gap:16px}.choice-row>div{padding:18px 0}.choice-row>b{display:none}.choice-row h3{font-size:24px}.choice-end{padding:20px 0}.multi-footer>div{font-size:12px}}
 
 .industry-directory{padding-top:0}
+
+/* Shared Izere technical illustration language. Existing layout and palette remain intact. */
+.izere-visual-label{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;min-height:42px;color:#416b72}
+.izere-visual-label>span{font:500 13px/1.5 var(--font);color:#416b72}
+.choice-row>div>.izere-visual-label>span{font-size:12px}
+.architecture-grid .izere-visual-label>span{color:#40727a}
+.sector-three .izere-visual-label>span{color:#58838d}
+.izere-schematic{flex:none;display:block;width:68px;height:41px;max-width:28%}
+.method-body .izere-visual-label{margin-bottom:17px;--schematic-bg:var(--paper)}
+.method-body .izere-visual-label small{margin:0;min-width:0}
+.engagement-path .izere-visual-label,.sector-workflow .izere-visual-label{--schematic-bg:var(--paper)}
+.izere-focus-icon{display:block;width:40px;height:25px;color:#416b72;margin:0 0 7px}
+.izere-sector-icon{width:28px;height:18px;margin-right:9px;vertical-align:.02em;color:var(--accent)}
+.visual-industries .visual-industry:first-child .izere-sector-icon{width:40px;height:26px;margin-right:12px}
+.izere-scenario-icon{display:block;flex:none;width:27px;height:19px;color:#416b72}
+.izere-mission-icon{display:block;width:79px;height:49px;color:#416b72;margin-bottom:16px;--schematic-bg:var(--paper)}
+@media(max-width:760px){
+  .izere-schematic{width:61px;height:37px}
+  .izere-visual-label{min-height:37px}
+  .izere-sector-icon{width:23px;height:16px;margin-right:7px}
+  .visual-industries .visual-industry:first-child .izere-sector-icon{width:30px;height:21px;margin-right:9px}
+  .scenario-list button>span{display:none}
+  .izere-scenario-icon{width:23px;height:16px}
+}
